@@ -10,7 +10,10 @@ import {
   X, 
   ShoppingBag, 
   ExternalLink,
-  ChevronUp
+  ChevronUp,
+  Instagram,
+  Facebook,
+  Mail
 } from "lucide-react";
 
 export default function Layout() {
@@ -30,8 +33,9 @@ export default function Layout() {
     { name: "Menu", href: "#menu" },
     { name: "Signatures", href: "#signature" },
     { name: "About", href: "#about" },
+    { name: "Gallery", href: "#gallery" },
     { name: "Reviews", href: "#reviews" },
-    { name: "Hours & Visit", href: "#visit" },
+    { name: "Visit Us", href: "#visit" },
   ];
 
   const scrollToTop = () => {
@@ -166,7 +170,7 @@ export default function Layout() {
                   className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-border bg-background text-sm font-semibold text-foreground"
                 >
                   <Phone className="w-4 h-4 text-primary" />
-                  <span>Call (08) 9922 0123</span>
+                  <span>Call {CAFE_CONFIG.phone}</span>
                 </a>
 
                 <a
@@ -208,10 +212,9 @@ export default function Layout() {
 
       {/* Site Footer */}
       <footer className="bg-secondary text-secondary-foreground pt-16 pb-12 border-t border-secondary/20 relative overflow-hidden" data-webild-section="Footer" data-section="footer">
-        {/* Organic Wave Divider */}
         <div className="w-container mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-secondary-foreground/15">
-            {/* Column 1: Brand Info */}
+            {/* Column 1: Brand Info & Logo */}
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-full bg-primary/20 text-primary flex items-center justify-center font-serif text-2xl font-bold">
@@ -224,31 +227,56 @@ export default function Layout() {
               <p className="text-xs text-secondary-foreground/80 leading-relaxed">
                 Geraldton’s coastal haven for sunny energy, artisanal specialty coffee, slow-cooked brisket, organic açai bowls, and fresh healthy living.
               </p>
-              <div className="flex items-center gap-2 pt-1">
-                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/20 text-primary-foreground text-xs font-semibold">
-                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                  4.5★ (246 Google Reviews)
-                </span>
+              
+              {/* Social Icons */}
+              <div className="flex items-center gap-3 pt-2">
+                <a 
+                  href={CAFE_CONFIG.social.instagram} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-secondary-foreground/10 hover:bg-primary hover:text-primary-foreground text-secondary-foreground flex items-center justify-center transition-colors"
+                  aria-label="Flowvitality on Instagram"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a 
+                  href={CAFE_CONFIG.social.facebook} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-secondary-foreground/10 hover:bg-primary hover:text-primary-foreground text-secondary-foreground flex items-center justify-center transition-colors"
+                  aria-label="Flowvitality on Facebook"
+                >
+                  <Facebook className="w-4 h-4" />
+                </a>
+                <a 
+                  href={CAFE_CONFIG.social.googleReviews} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 rounded-full bg-secondary-foreground/10 hover:bg-primary hover:text-primary-foreground text-secondary-foreground flex items-center justify-center transition-colors"
+                  aria-label="Flowvitality Google Reviews"
+                >
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                </a>
               </div>
             </div>
 
             {/* Column 2: Quick Links */}
             <div className="flex flex-col gap-3">
-              <h4 className="font-serif text-lg font-bold text-secondary-foreground">Explore</h4>
+              <h4 className="font-serif text-lg font-bold text-secondary-foreground">Quick Links</h4>
               <ul className="flex flex-col gap-2 text-xs text-secondary-foreground/80">
                 <li><a href="#menu" className="hover:text-primary transition-colors">Full Food & Drinks Menu</a></li>
                 <li><a href="#signature" className="hover:text-primary transition-colors">Signature Brisket & Bowls</a></li>
                 <li><a href="#about" className="hover:text-primary transition-colors">Our Geraldton Story</a></li>
-                <li><a href="#order" className="hover:text-primary transition-colors">Takeaway & Delivery Options</a></li>
+                <li><a href="#gallery" className="hover:text-primary transition-colors">Instagram Gallery</a></li>
                 <li><a href="#reviews" className="hover:text-primary transition-colors">Customer Reviews</a></li>
-                <li><a href="#visit" className="hover:text-primary transition-colors">Find Us & Opening Hours</a></li>
+                <li><a href="#visit" className="hover:text-primary transition-colors">Location & Opening Hours</a></li>
               </ul>
             </div>
 
-            {/* Column 3: Location & Contact */}
+            {/* Column 3: Contact Info */}
             <div className="flex flex-col gap-3">
-              <h4 className="font-serif text-lg font-bold text-secondary-foreground">Visit & Order</h4>
-              <div className="flex flex-col gap-2 text-xs text-secondary-foreground/80">
+              <h4 className="font-serif text-lg font-bold text-secondary-foreground">Contact Info</h4>
+              <div className="flex flex-col gap-2.5 text-xs text-secondary-foreground/80">
                 <a 
                   href={CAFE_CONFIG.googleMapsUrl} 
                   target="_blank" 
@@ -265,6 +293,14 @@ export default function Layout() {
                   <Phone className="w-4 h-4 text-primary shrink-0" />
                   <span>{CAFE_CONFIG.phone}</span>
                 </a>
+                <a 
+                  href={`mailto:${CAFE_CONFIG.email}`} 
+                  className="flex items-center gap-2 hover:text-primary transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-primary shrink-0" />
+                  <span>{CAFE_CONFIG.email}</span>
+                </a>
+
                 <div className="pt-2 flex items-center gap-2">
                   <a 
                     href={CAFE_CONFIG.orderLinks.uberEats} 
@@ -294,11 +330,11 @@ export default function Layout() {
               <div className="flex flex-col gap-2 text-xs text-secondary-foreground/80">
                 <div className="flex items-center justify-between border-b border-secondary-foreground/10 pb-1.5">
                   <span>Monday – Friday</span>
-                  <span className="font-medium text-secondary-foreground">6:30am – 1:30pm</span>
+                  <span className="font-medium text-secondary-foreground">{CAFE_CONFIG.hours.weekday}</span>
                 </div>
                 <div className="flex items-center justify-between border-b border-secondary-foreground/10 pb-1.5">
                   <span>Saturday – Sunday</span>
-                  <span className="font-medium text-secondary-foreground">7:00am – 1:30pm</span>
+                  <span className="font-medium text-secondary-foreground">{CAFE_CONFIG.hours.weekend}</span>
                 </div>
                 <div className="pt-2">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${status.badgeColor}`}>
@@ -312,9 +348,7 @@ export default function Layout() {
 
           {/* Bottom Bar */}
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-secondary-foreground/70">
-            <p className="flex items-center gap-1">
-              <span>© {new Date().getFullYear()} Flowvitality Geraldton. All rights reserved.</span>
-            </p>
+            <p>© 2026 Flowvitality. All rights reserved.</p>
 
             <button
               onClick={scrollToTop}
