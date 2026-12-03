@@ -5,6 +5,7 @@ import {
   DIETARY_FILTERS, 
   MENU_ITEMS, 
   REVIEWS, 
+  GALLERY_ITEMS,
   getLiveStatus
 } from "@/config/cafeData";
 import { 
@@ -21,7 +22,11 @@ import {
   ExternalLink,
   ChevronRight,
   Filter,
-  Search
+  Search,
+  Instagram,
+  Heart,
+  MessageCircle,
+  Navigation
 } from "lucide-react";
 
 export default function HomePage() {
@@ -133,8 +138,8 @@ export default function HomePage() {
                 {/* Main Featured Photo */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card bg-card group">
                   <img
-                    src="https://img.b2bpic.net/free-photo/delicious-sweet-acai-bowl-composition_23-2149186030.jpg"
-                    alt="Delicious sweet açai bowl composition"
+                    src="https://img.b2bpic.net/free-photo/tasty-healthy-oatmeal-porridge-with-fruit-berry-flax-seeds-healthy-breakfast-fitness-food-proper-nutrition_2829-4867.jpg"
+                    alt="Tasty and healthy oatmeal porridge with fruit, berry and flax seeds. Healthy breakfast. Fitness food. Proper nutrition."
                     className="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -152,8 +157,8 @@ export default function HomePage() {
                 {/* Secondary Inset Photo */}
                 <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform -rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="https://img.b2bpic.net/free-photo/wine-glass_74190-131.jpg"
-                    alt="Wine glass"
+                    src="https://img.b2bpic.net/free-photo/salmon-dish-food-bread-delicious_1203-3926.jpg" alt="salmon dish food bread delicious"
+                    alt="Brisket Benny's with poached eggs"
                     className="w-full h-36 object-cover"
                   />
                   <div className="p-2 text-center bg-card">
@@ -164,8 +169,8 @@ export default function HomePage() {
                 {/* Secondary Coffee Photo */}
                 <div className="hidden sm:block absolute -top-6 -right-6 w-40 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="https://img.b2bpic.net/free-photo/hot-latte-coffee-cup_74190-1730.jpg"
-                    alt="Hot latte coffee cup"
+                    src="https://img.b2bpic.net/free-photo/top-view-tasty-cup-coffee_1203-1630.jpg"
+                    alt="Top view of tasty cup of coffee"
                     className="w-full h-32 object-cover"
                   />
                   <div className="p-2 text-center bg-card">
@@ -195,8 +200,8 @@ export default function HomePage() {
               </div>
               <div>
                 <h4 className="font-serif text-base font-bold text-secondary-foreground">Geraldton WA</h4>
-                <p className="text-xs text-secondary-foreground/80">46 Gregory St, WA 6530</p>
-                <a href={CAFE_CONFIG.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-primary underline mt-1 inline-block">
+                <p className="text-xs text-secondary-foreground/80">{CAFE_CONFIG.address}</p>
+                <a href={CAFE_CONFIG.googleMapsDirectionsUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-primary underline mt-1 inline-block">
                   Get Directions →
                 </a>
               </div>
@@ -486,8 +491,8 @@ export default function HomePage() {
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card">
                 <img 
-                  src="https://img.b2bpic.net/free-photo/green-gray-hanging-plant-pot_417767-531.jpg" 
-                  alt="Green and gray hanging plant pot" 
+                  src="https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-3440.jpg" 
+                  alt="table set on dinning table" 
                   className="w-full h-[380px] sm:h-[460px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -557,6 +562,87 @@ export default function HomePage() {
               </div>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* GALLERY / INSTAGRAM SECTION */}
+      <section 
+        id="gallery" 
+        data-section="gallery" 
+        data-webild-section="Gallery"
+        className="py-16 md:py-24 bg-muted/30 border-t border-border"
+      >
+        <div className="w-container mx-auto space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-500/10 text-pink-700 text-xs font-bold uppercase tracking-widest">
+              <Instagram className="w-3.5 h-3.5 text-pink-600" />
+              <span>@flowvitality</span>
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+              Instagram Photo Grid
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              A peek into daily life at Flowvitality — fresh plates, coastal vibes, and artisanal brews.
+            </p>
+          </div>
+
+          {/* Instagram Photo Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+            {GALLERY_ITEMS.map((item) => (
+              <a 
+                key={item.id}
+                href={CAFE_CONFIG.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative aspect-square rounded-2xl overflow-hidden bg-muted border border-border shadow-xs hover:shadow-xl transition-all duration-300"
+              >
+                <img 
+                  src={item.image} 
+                  alt={item.alt}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                
+                {/* Overlay on hover */}
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3 flex flex-col justify-between text-white">
+                  <div className="flex justify-end">
+                    <span className="px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-md text-[9px] font-bold">
+                      {item.tag}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-medium line-clamp-2 leading-tight">
+                      {item.caption}
+                    </p>
+                    <div className="flex items-center gap-3 pt-1 text-[11px] font-bold text-white/90">
+                      <span className="flex items-center gap-1">
+                        <Heart className="w-3 h-3 fill-pink-500 text-pink-500" />
+                        {item.likes}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <MessageCircle className="w-3 h-3" />
+                        {item.comments}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          {/* Instagram CTA Link */}
+          <div className="text-center pt-2">
+            <a 
+              href={CAFE_CONFIG.social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 via-pink-600 to-amber-500 text-white font-bold text-xs sm:text-sm shadow-md hover:opacity-95 transition-all transform active:scale-95"
+            >
+              <Instagram className="w-4 h-4" />
+              <span>Follow {CAFE_CONFIG.social.instagramHandle} on Instagram</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </section>
@@ -695,58 +781,88 @@ export default function HomePage() {
                 </div>
 
                 <div className="flex items-center gap-3 pt-3 border-t border-border">
-                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">
                     {rev.avatarText}
                   </div>
                   <div>
                     <h4 className="text-xs font-bold text-foreground">{rev.author}</h4>
-                    <span className="text-[10px] text-muted-foreground">Google Review</span>
+                    <span className="text-[10px] text-muted-foreground">Verified Google Review</span>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
+          {/* Google Reviews Link */}
           <div className="text-center pt-2">
             <a 
-              href={CAFE_CONFIG.googleMapsUrl} 
+              href={CAFE_CONFIG.social.googleReviews} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border hover:bg-muted text-foreground text-xs font-bold shadow-xs transition-all"
             >
-              <span>See all 246 reviews on Google Maps</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+              <span>See all reviews on Google</span>
+              <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* VISIT & HOURS SECTION */}
+      {/* VISIT US SECTION */}
       <section 
         id="visit" 
         data-section="visit" 
         data-webild-section="Visit"
         className="py-16 md:py-24 bg-muted/30 border-t border-border"
       >
-        <div className="w-container mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-            
-            {/* Hours & Contact Card */}
-            <div className="lg:col-span-6 p-8 rounded-3xl border border-border bg-card shadow-lg flex flex-col justify-between space-y-6">
-              <div className="space-y-4">
-                <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
-                  Drop By & Say Hi
-                </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
-                  Location & Opening Hours
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground">
-                  Located in the heart of Geraldton at 46 Gregory Street. Easy street parking nearby.
-                </p>
+        <div className="w-container mx-auto space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
+              Visit Us
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+              Come Say Hello in Geraldton
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Located at 46 Gregory Street. Drop by for dine-in, fast takeaway, or call ahead to order.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left Box: Details, Hours & Phone */}
+            <div className="lg:col-span-5 p-8 rounded-3xl border border-border bg-card shadow-lg flex flex-col justify-between space-y-6">
+              <div className="space-y-6">
+                {/* Address & Phone */}
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-2xl bg-primary/10 text-primary shrink-0 mt-0.5">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg font-bold text-foreground">Address</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                        {CAFE_CONFIG.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="p-2.5 rounded-2xl bg-primary/10 text-primary shrink-0 mt-0.5">
+                      <Phone className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg font-bold text-foreground">Phone</h3>
+                      <a href={CAFE_CONFIG.phoneTel} className="text-xs sm:text-sm font-bold text-primary hover:underline">
+                        {CAFE_CONFIG.phone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
 
                 {/* Hours Table */}
-                <div className="space-y-2 pt-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Weekly Schedule</h4>
+                <div className="space-y-2 pt-2 border-t border-border">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Opening Hours</h4>
                   <div className="divide-y divide-border text-xs sm:text-sm">
                     {CAFE_CONFIG.hours.schedule.map((sch) => (
                       <div key={sch.day} className="py-2 flex items-center justify-between">
@@ -758,56 +874,51 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Status & Call Action */}
+              {/* Live Status & Get Directions Button */}
               <div className="pt-4 border-t border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${status.badgeColor}`}>
                     <span className={`w-2 h-2 rounded-full ${status.isOpen ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
                     {status.statusText}
                   </span>
-                  <span className="text-xs font-bold text-foreground">{CAFE_CONFIG.priceRange}</span>
+                  <span className="text-xs font-bold text-muted-foreground">{CAFE_CONFIG.priceRange}</span>
                 </div>
 
-                <a 
-                  href={CAFE_CONFIG.phoneTel} 
-                  className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>Call Us: {CAFE_CONFIG.phone}</span>
-                </a>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <a 
+                    href={CAFE_CONFIG.googleMapsDirectionsUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2"
+                  >
+                    <Navigation className="w-4 h-4" />
+                    <span>Get Directions</span>
+                  </a>
+
+                  <a 
+                    href={CAFE_CONFIG.phoneTel} 
+                    className="w-full py-3 rounded-xl border border-border bg-muted hover:bg-card text-foreground text-xs font-bold shadow-xs transition-all flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-4 h-4 text-primary" />
+                    <span>Call Café</span>
+                  </a>
+                </div>
               </div>
             </div>
 
-            {/* Location Map Preview Box */}
-            <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-border bg-card shadow-lg relative flex flex-col justify-between p-8 bg-gradient-to-br from-secondary via-secondary/95 to-secondary text-secondary-foreground">
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center">
-                  <MapPin className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-2xl font-bold text-secondary-foreground">
-                  Flowvitality Geraldton
-                </h3>
-                <p className="text-sm text-secondary-foreground/80 leading-relaxed">
-                  {CAFE_CONFIG.address}
-                </p>
-                <div className="p-4 rounded-2xl bg-secondary-foreground/10 border border-secondary-foreground/15 text-xs space-y-2">
-                  <p className="font-semibold text-secondary-foreground">Dine-in • Takeaway • Fast Delivery</p>
-                  <p className="text-secondary-foreground/80">Plentiful outdoor seating, air-conditioned indoor dining, and plant-filled vibes.</p>
-                </div>
-              </div>
-
-              <div className="pt-6">
-                <a 
-                  href={CAFE_CONFIG.googleMapsUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="w-full py-3.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:opacity-95 transition-all inline-flex items-center justify-center gap-2"
-                >
-                  <MapPin className="w-4 h-4" />
-                  <span>Open in Google Maps</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
+            {/* Right Box: Embedded Google Map */}
+            <div className="lg:col-span-7 rounded-3xl overflow-hidden border border-border bg-card shadow-lg relative min-h-[380px] lg:min-h-[100%]">
+              <iframe
+                title="Flowvitality Geraldton Location Map"
+                src={CAFE_CONFIG.googleMapsEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: "380px" }}
+                allowFullScreen={false}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="w-full h-full min-h-[380px] rounded-3xl"
+              />
             </div>
 
           </div>

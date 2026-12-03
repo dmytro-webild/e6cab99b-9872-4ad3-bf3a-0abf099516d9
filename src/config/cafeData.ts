@@ -18,6 +18,16 @@ export interface Review {
   avatarText: string;
 }
 
+export interface GalleryItem {
+  id: string;
+  image: string;
+  alt: string;
+  caption: string;
+  likes: number;
+  comments: number;
+  tag: string;
+}
+
 export const CAFE_CONFIG = {
   name: "Flowvitality",
   tagline: "Fuel Your Flow.",
@@ -25,6 +35,8 @@ export const CAFE_CONFIG = {
   type: "Healthy-Living Café (Dine-in, Takeaway & Delivery)",
   address: "46 Gregory St, Geraldton WA 6530",
   googleMapsUrl: "https://maps.google.com/?q=46+Gregory+St,+Geraldton+WA+6530",
+  googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=46+Gregory+St,+Geraldton+WA+6530",
+  googleMapsEmbedUrl: "https://maps.google.com/maps?q=46%20Gregory%20St,%20Geraldton%20WA%206530&t=&z=16&ie=UTF8&iwloc=&output=embed",
   phone: "(08) 9922 0123",
   phoneRaw: "0899220123",
   phoneTel: "tel:0899220123",
@@ -52,7 +64,9 @@ export const CAFE_CONFIG = {
   },
   social: {
     instagram: "https://instagram.com/flowvitality",
-    facebook: "https://facebook.com/flowvitality"
+    instagramHandle: "@flowvitality",
+    facebook: "https://facebook.com/flowvitality",
+    googleReviews: "https://maps.google.com/?q=46+Gregory+St,+Geraldton+WA+6530"
   }
 };
 
@@ -194,24 +208,24 @@ export const REVIEWS: Review[] = [
     id: 'r1',
     author: "Hiu Ching C.",
     rating: 5,
-    date: "A week ago",
-    comment: "Super friendly staff and the food came out unbelievably fast. I had the Mexico Brisket Taco and it was a dream. The coffee was top notch!",
+    date: "1 week ago",
+    comment: "Super friendly staff and the food came out unbelievably fast. I had the Mexico Brisket Taco and it was a dream. The brisket was super tender, the flavours perfectly balanced, and the fried egg on top finished it off.",
     avatarText: "HC"
   },
   {
     id: 'r2',
-    author: "Liam M.",
+    author: "Flynn B.",
     rating: 5,
     date: "2 weeks ago",
-    comment: "Hands down the best açai bowl in Geraldton! Loved the chill coastal vibe and plenty of vegan options. Will be coming back every weekend.",
-    avatarText: "LM"
+    comment: "My partner and I wanted a breakfast treat. The food was delicious, we ordered the Brisket Benny's and it arrived within 10 minutes.",
+    avatarText: "FB"
   },
   {
     id: 'r3',
     author: "Sarah K.",
     rating: 5,
-    date: "1 month ago",
-    comment: "The Brisket Benny's is insane! Tender slow-cooked brisket, perfect eggs, and great gluten-free bread choices. Service was warm and attentive.",
+    date: "3 weeks ago",
+    comment: "Hands down the best açai bowl and coffee in Geraldton! Loved the chill coastal vibe and plenty of vegan and gluten-free options. Will be coming back every weekend.",
     avatarText: "SK"
   },
   {
@@ -219,8 +233,65 @@ export const REVIEWS: Review[] = [
     author: "David R.",
     rating: 5,
     date: "1 month ago",
-    comment: "Great spot for breakfast before heading out. Smoothies are top tier, coffee is smooth, and takeaway was ready right on time.",
+    comment: "Great spot for breakfast before heading out. Smoothies are top tier, coffee is smooth, and takeaway was ready right on time. Staff is warm and welcoming.",
     avatarText: "DR"
+  }
+];
+
+export const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: 'g1',
+    image: "photo://mexican brisket tacos with fried egg avocado salsa",
+    alt: "Mexico Brisket Taco served fresh with avocado and egg",
+    caption: "The crowd favourite: Mexico Brisket Taco! Tender brisket & fried egg bliss. 🌮✨",
+    likes: 184,
+    comments: 23,
+    tag: "Brunch Favorite"
+  },
+  {
+    id: 'g2',
+    image: "photo://fresh acai bowl with berries granola and chia seeds",
+    alt: "Signature organic acai bowl with fresh berries and chia seeds",
+    caption: "Sunny morning fuel! Organic açai topped with berries, almond granola & PB drip. 🫐🌴",
+    likes: 242,
+    comments: 31,
+    tag: "Acai Bowls"
+  },
+  {
+    id: 'g3',
+    image: "photo://eggs benedict with slow cooked beef brisket on sourdough",
+    alt: "Brisket Benny's with poached eggs and hollandaise",
+    caption: "Brisket Benny's goodness on freshly toasted artisanal sourdough! 🍳🥩",
+    likes: 198,
+    comments: 19,
+    tag: "Signature Dish"
+  },
+  {
+    id: 'g4',
+    image: "photo://flat white latte art coffee cup on wooden table",
+    alt: "Specialty flat white coffee with latte art on wooden table",
+    caption: "First coffee of the day made right with locally roasted espresso beans. ☕☀️",
+    likes: 156,
+    comments: 12,
+    tag: "Specialty Coffee"
+  },
+  {
+    id: 'g5',
+    image: "photo://fresh tropical fruit smoothie glass jar",
+    alt: "Tropical vitality smoothie with mango and passionfruit",
+    caption: "Chilled tropical vitality smoothies pouring sunshine in a glass. 🥭🍍",
+    likes: 175,
+    comments: 14,
+    tag: "Smoothies & Juices"
+  },
+  {
+    id: 'g6',
+    image: "photo://smashed avocado toast with chia seeds and poached egg",
+    alt: "Smashed avocado on toast with heirloom tomatoes and chia seeds",
+    caption: "Classic smashed avo loaded with seeds, heirloom tomatoes and whipped feta. 🥑🍞",
+    likes: 210,
+    comments: 18,
+    tag: "Healthy Living"
   }
 ];
 
