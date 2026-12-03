@@ -133,8 +133,8 @@ export default function HomePage() {
                 {/* Main Featured Photo */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card bg-card group">
                   <img
-                    src="photo://fresh acai bowl with berries granola and chia seeds"
-                    alt="Signature Organic Açai Bowl at Flowvitality Geraldton"
+                    src="https://img.b2bpic.net/free-photo/delicious-sweet-acai-bowl-composition_23-2149186030.jpg"
+                    alt="Delicious sweet açai bowl composition"
                     className="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -152,8 +152,8 @@ export default function HomePage() {
                 {/* Secondary Inset Photo */}
                 <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform -rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="photo://eggs benedict with slow cooked beef brisket on sourdough"
-                    alt="Brisket Benny Eggs Benedict"
+                    src="https://img.b2bpic.net/free-photo/close-up-ventilation-system_23-2149388992.jpg"
+                    alt="eggs benedict with slow cooked beef brisket on sourdough"
                     className="w-full h-36 object-cover"
                   />
                   <div className="p-2 text-center bg-card">
@@ -164,8 +164,8 @@ export default function HomePage() {
                 {/* Secondary Coffee Photo */}
                 <div className="hidden sm:block absolute -top-6 -right-6 w-40 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="photo://flat white latte art coffee cup on wooden table"
-                    alt="Specialty Coffee Flat White"
+                    src="https://img.b2bpic.net/free-photo/hot-latte-coffee-cup_74190-1730.jpg"
+                    alt="Hot latte coffee cup"
                     className="w-full h-32 object-cover"
                   />
                   <div className="p-2 text-center bg-card">
@@ -486,8 +486,8 @@ export default function HomePage() {
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card">
                 <img 
-                  src="photo://coastal cafe interior with warm lighting and plants" 
-                  alt="Flowvitality Geraldton coastal cafe interior" 
+                  src="https://img.b2bpic.net/free-photo/green-gray-hanging-plant-pot_417767-531.jpg" 
+                  alt="Green and gray hanging plant pot" 
                   className="w-full h-[380px] sm:h-[460px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
