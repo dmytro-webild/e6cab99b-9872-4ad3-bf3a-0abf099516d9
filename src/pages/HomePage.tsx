@@ -138,8 +138,8 @@ export default function HomePage() {
                 {/* Main Featured Photo */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card bg-card group">
                   <img
-                    src="photo://fresh acai bowl with berries granola and chia seeds"
-                    alt="Signature organic açai bowl with berries and seeds"
+                    src="https://img.b2bpic.net/free-photo/tasty-healthy-oatmeal-porridge-with-fruit-berry-flax-seeds-healthy-breakfast-fitness-food-proper-nutrition_2829-4867.jpg"
+                    alt="Tasty and healthy oatmeal porridge with fruit, berry and flax seeds. Healthy breakfast. Fitness food. Proper nutrition."
                     className="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
@@ -157,7 +157,7 @@ export default function HomePage() {
                 {/* Secondary Inset Photo */}
                 <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform -rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="photo://eggs benedict with slow cooked beef brisket on sourdough"
+                    src="https://img.b2bpic.net/free-photo/salmon-dish-food-bread-delicious_1203-3926.jpg" alt="salmon dish food bread delicious"
                     alt="Brisket Benny's with poached eggs"
                     className="w-full h-36 object-cover"
                   />
@@ -169,8 +169,8 @@ export default function HomePage() {
                 {/* Secondary Coffee Photo */}
                 <div className="hidden sm:block absolute -top-6 -right-6 w-40 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="photo://flat white latte art coffee cup on wooden table"
-                    alt="Hot latte coffee cup with latte art"
+                    src="https://img.b2bpic.net/free-photo/top-view-tasty-cup-coffee_1203-1630.jpg"
+                    alt="Top view of tasty cup of coffee"
                     className="w-full h-32 object-cover"
                   />
                   <div className="p-2 text-center bg-card">
@@ -491,8 +491,8 @@ export default function HomePage() {
             <div className="lg:col-span-6 relative">
               <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card">
                 <img 
-                  src="photo://coastal cafe interior with green plants sunny" 
-                  alt="Flowvitality coastal cafe interior with lush plants and sunny atmosphere" 
+                  src="https://img.b2bpic.net/free-photo/table-set-dinning-table_1339-3440.jpg" 
+                  alt="table set on dinning table" 
                   className="w-full h-[380px] sm:h-[460px] object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
