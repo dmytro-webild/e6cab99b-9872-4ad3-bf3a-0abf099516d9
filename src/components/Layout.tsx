@@ -31,6 +31,7 @@ export default function Layout() {
     { name: "Full Menu", href: "#menu" },
     { name: "Fan Favourites", href: "#signatures" },
     { name: "How to Order", href: "#how-to-order" },
+    { name: "Delivery", href: "#delivery" },
     { name: "Reviews", href: "#reviews" },
     { name: "Location & Hours", href: "#visit" },
   ];
@@ -255,6 +256,7 @@ export default function Layout() {
                 <li><a href="#menu" className="hover:text-amber-400 transition-colors">Full Food & Drinks Menu</a></li>
                 <li><a href="#signatures" className="hover:text-amber-400 transition-colors">Fan Favourite Specials</a></li>
                 <li><a href="#how-to-order" className="hover:text-amber-400 transition-colors">3-Step How To Order</a></li>
+                <li><a href="#delivery" className="hover:text-amber-400 transition-colors">Doorstep Delivery Options</a></li>
                 <li><a href="#reviews" className="hover:text-amber-400 transition-colors">Customer Reviews (4.4★)</a></li>
                 <li><a href="#visit" className="hover:text-amber-400 transition-colors">3 Rifle Range Rd Location</a></li>
               </ul>

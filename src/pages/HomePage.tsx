@@ -4,7 +4,7 @@ import {
   MENU_CATEGORIES, 
   MENU_TAG_FILTERS, 
   MENU_ITEMS, 
-  REVIEWS, 
+  REVIEWS_NOTE,
   getLiveStatus
 } from "@/config/storeData";
 import { 
@@ -22,7 +22,9 @@ import {
   Navigation,
   Flame,
   Coffee,
-  AlertCircle
+  AlertCircle,
+  Truck,
+  MessageSquare
 } from "lucide-react";
 
 export default function HomePage() {
@@ -424,6 +426,65 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* DELIVERY SECTION */}
+      <section 
+        id="delivery" 
+        data-section="delivery" 
+        data-webild-section="Delivery"
+        className="py-16 md:py-20 bg-amber-100/80 border-y-2 border-amber-300"
+      >
+        <div className="w-container mx-auto">
+          <div className="max-w-4xl mx-auto p-8 sm:p-10 rounded-3xl bg-white border-4 border-amber-400 shadow-xl text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-100 text-red-700 text-xs font-black uppercase tracking-wider border border-red-200">
+              <Truck className="w-4 h-4 text-red-600" />
+              <span>Doorstep Delivery Available</span>
+            </div>
+
+            <div className="space-y-3 max-w-2xl mx-auto">
+              <h2 className="font-serif text-3xl sm:text-4xl font-black text-stone-900">
+                Order Delivery Right to Your Door
+              </h2>
+              <p className="text-sm sm:text-base font-semibold text-stone-600 leading-relaxed">
+                {STORE_CONFIG.delivery.description}
+              </p>
+            </div>
+
+            {/* Delivery Platform Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+              <a 
+                href={STORE_CONFIG.delivery.uberEats} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-black hover:bg-stone-800 text-white font-black text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all hover:scale-[1.02]"
+              >
+                <Truck className="w-4 h-4 text-emerald-400" />
+                <span>Order on Uber Eats</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+              </a>
+
+              <a 
+                href={STORE_CONFIG.delivery.doorDash} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-black text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all hover:scale-[1.02]"
+              >
+                <Truck className="w-4 h-4 text-white" />
+                <span>Order on DoorDash</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+              </a>
+
+              <a 
+                href={STORE_CONFIG.phoneTel} 
+                className="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-stone-900 font-black text-sm flex items-center justify-center gap-2.5 border-2 border-amber-500 shadow-md transition-all hover:scale-[1.02]"
+              >
+                <Phone className="w-4 h-4 fill-stone-900" />
+                <span>Call Store for Pickup</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FULL TABBED MENU SECTION */}
       <section 
         id="menu" 
@@ -571,15 +632,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* REVIEWS SECTION */}
+      {/* REVIEWS SECTION WITH RATING BADGE & TESTIMONIAL PLACEHOLDER */}
       <section 
         id="reviews" 
         data-section="reviews" 
         data-webild-section="Reviews"
         className="py-16 md:py-24 bg-background"
       >
-        <div className="w-container mx-auto space-y-10">
+        <div className="w-container mx-auto space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">
+            {/* Rating Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400 text-stone-900 text-xs font-black shadow-xs">
               <Star className="w-4 h-4 text-stone-900 fill-stone-900" />
               <span>4.4 Stars • 158 Google Reviews</span>
@@ -588,56 +650,36 @@ export default function HomePage() {
               Loved by Geraldton & Rangeway Locals
             </h2>
             <p className="text-sm sm:text-base font-semibold text-stone-600">
-              See what local customers say about our hot chips, bacon & egg rolls, fast phone orders, and friendly service.
+              We take pride in serving hot, delicious takeaway with fast, friendly service. Check out our real customer feedback on Google!
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {REVIEWS.map((rev) => (
-              <div 
-                key={rev.id} 
-                className="p-6 rounded-3xl border-2 border-amber-300 bg-card shadow-xs flex flex-col justify-between gap-4 hover:shadow-lg transition-shadow"
+          {/* Testimonial Placeholder Area */}
+          <div className="max-w-3xl mx-auto p-8 rounded-3xl border-2 border-dashed border-amber-400 bg-amber-50/60 text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-400 text-stone-900 flex items-center justify-center mx-auto shadow-sm">
+              <MessageSquare className="w-6 h-6" />
+            </div>
+            <div className="space-y-1.5">
+              <h3 className="font-serif text-xl font-black text-stone-900">
+                Customer Testimonials Area
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-600 font-medium leading-relaxed max-w-lg mx-auto">
+                {REVIEWS_NOTE}
+              </p>
+            </div>
+
+            <div className="pt-2">
+              <a 
+                href={STORE_CONFIG.social.googleReviews} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-black shadow-md transition-all hover:scale-[1.02]"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex text-amber-500">
-                      {[...Array(rev.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-amber-500 text-amber-500" />
-                      ))}
-                    </div>
-                    <span className="text-[11px] font-bold text-stone-400">{rev.date}</span>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-stone-800 leading-relaxed font-semibold">
-                    "{rev.comment}"
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3 pt-3 border-t-2 border-amber-200">
-                  <div className="w-9 h-9 rounded-2xl bg-red-600 text-white flex items-center justify-center font-serif text-sm font-black shrink-0 border border-red-700 shadow-xs">
-                    {rev.avatarText}
-                  </div>
-                  <div>
-                    <h4 className="text-xs font-black text-stone-900">{rev.author}</h4>
-                    <span className="text-[10px] font-bold text-amber-700">Verified Local Review</span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Google Reviews Link */}
-          <div className="text-center pt-2">
-            <a 
-              href={STORE_CONFIG.social.googleReviews} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border-2 border-amber-400 hover:bg-amber-100 text-stone-900 text-xs font-black shadow-xs transition-all"
-            >
-              <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-              <span>Read all 158 reviews on Google</span>
-              <ExternalLink className="w-3.5 h-3.5 text-stone-500" />
-            </a>
+                <Star className="w-4 h-4 fill-amber-300 text-amber-300" />
+                <span>Read our reviews on Google (158 Reviews)</span>
+                <ExternalLink className="w-3.5 h-3.5 text-white/80" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

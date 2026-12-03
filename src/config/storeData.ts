@@ -9,13 +9,9 @@ export interface MenuItem {
   popular?: boolean;
 }
 
-export interface Review {
+export interface ReviewPlaceholder {
   id: string;
-  author: string;
-  rating: number;
-  date: string;
-  comment: string;
-  avatarText: string;
+  placeholderText: string;
 }
 
 export const STORE_CONFIG = {
@@ -35,6 +31,11 @@ export const STORE_CONFIG = {
   rating: 4.4,
   reviewCount: 158,
   waitTimeNotice: "⚡ Current Wait Time: ~10–15 mins for hot pickup orders. Walk-ins & phone orders welcome!",
+  delivery: {
+    uberEats: "https://www.ubereats.com",
+    doorDash: "https://www.doordash.com",
+    description: "Get hot takeaway, loaded burgers, crunchy chips, and cold drinks delivered right to your home or workplace in Rangeway and Geraldton."
+  },
   hours: {
     weekday: "Mon–Sat 6:00am–6:00pm",
     sunday: "Sun 7:00am–4:00pm",
@@ -189,40 +190,8 @@ export const MENU_ITEMS: MenuItem[] = [
   }
 ];
 
-export const REVIEWS: Review[] = [
-  {
-    id: 'r1',
-    author: "Mark T.",
-    rating: 5,
-    date: "1 week ago",
-    comment: "Best hot chips in Geraldton! Great fast service, love stopping by Adams Store for lunch whenever I'm in Rangeway.",
-    avatarText: "MT"
-  },
-  {
-    id: 'r2',
-    author: "Chloe S.",
-    rating: 5,
-    date: "2 weeks ago",
-    comment: "The bacon & egg roll is top notch! Eggs cooked fresh, bacon super crispy and the coffee is always piping hot.",
-    avatarText: "CS"
-  },
-  {
-    id: 'r3',
-    author: "Jason P.",
-    rating: 5,
-    date: "3 weeks ago",
-    comment: "Super convenient store with everything you need. Friendly staff, awesome burgers, and classic Aussie hot pies!",
-    avatarText: "JP"
-  },
-  {
-    id: 'r4',
-    author: "Amanda W.",
-    rating: 5,
-    date: "1 month ago",
-    comment: "Always quick for a phone order pickup. Food is piping hot, portion sizes are huge, and prices are super affordable.",
-    avatarText: "AW"
-  }
-];
+// Testimonial placeholder note for store owner
+export const REVIEWS_NOTE = "Customer reviews will be added here once approved by the owner. Read our live Google reviews below!";
 
 export function getLiveStatus(): { isOpen: boolean; statusText: string; badgeColor: string } {
   // AWST time zone (UTC+8) for Rangeway, Geraldton WA
