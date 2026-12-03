@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -9,43 +9,43 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #111827;
-  --primary-cta-text: #7e848e;
-  --secondary-cta: #7b0000;
-  --secondary-cta-text: #f0f4f8;
-  --background-accent: #38bdf8;
+  --primary-cta: #e06236;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #2e523f;
+  --secondary-cta-text: #ffffff;
+  --background-accent: #632b55;
 
-  --background: #0a0e17;
-  --foreground: #f0f4f8;
-  --card: #02040a;
-  --card-foreground: var(--foreground);
+  --background: #faf6f0;
+  --foreground: #1f2421;
+  --card: #ffffff;
+  --card-foreground: #1f2421;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #050811;
-  --muted-foreground: #a0a5ab;
+  --muted: #f2ebe1;
+  --muted-foreground: #5c635e;
   --accent: var(--background-accent);
-  --accent-foreground: #414447;
-  --deep: #111827;
-  --deep-foreground: #a2a8b2;
+  --accent-foreground: #ffffff;
+  --deep: #2e523f;
+  --deep-foreground: #faf6f0;
   --destructive: #e5484d;
-  --destructive-foreground: #161616;
-  --border: #181c26;
-  --input: #181c26;
+  --destructive-foreground: #ffffff;
+  --border: #e6dfd3;
+  --input: #e6dfd3;
   --ring: var(--primary-cta);
 
-  --font-heading: "Outfit", "Inter Display", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", "Inter Display", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-body: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --heading-weight: 400;
-  --heading-tracking: -0.04em;
-  --heading-leading: 1.2;
+  --heading-tracking: 0.01em;
+  --heading-leading: 1.15;
   --text-display: clamp(2.75rem, 1.729rem + 4.19vw, 5.5rem);
   --text-h1: clamp(2.25rem, 1.786rem + 1.905vw, 3.5rem);
   --text-h2: clamp(1.625rem, 1.393rem + 0.952vw, 2.25rem);
-  --text-h3: clamp(1.5rem, 1.314rem + 0.762vw, 2rem);
+  --text-h3: clamp(1.35rem, 1.25rem + 0.6vw, 1.75rem);
   --text-body-lg: clamp(1rem, 0.954rem + 0.19vw, 1.125rem);
   --text-body: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
   --text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -53,28 +53,27 @@
   --label-tracking: 0em;
   --label-case: none;
 
-  --gutter: clamp(1.5rem, 1.129rem + 1.524vw, 2.5rem);
+  --gutter: clamp(1.25rem, 1.129rem + 1.524vw, 2.5rem);
   --max-w: 1280px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
   --panel-inset: clamp(0.5rem, 0.314rem + 0.762vw, 1rem);
-  --section-space: clamp(5rem, 4.071rem + 3.81vw, 7.5rem);
+  --section-space: clamp(4.5rem, 3.8rem + 3.2vw, 7rem);
   --gap: clamp(1rem, 0.814rem + 0.762vw, 1.5rem);
   --grid-columns: 12;
 
   --radius: 1.5rem;
-  --radius-card: 1.5rem;
-  --radius-button: 1rem;
-  --radius-image: 1rem;
+  --radius-card: 1.25rem;
+  --radius-button: 9999px;
+  --radius-image: 1.25rem;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-fast: 0.4s;
-  --dur-base: 0.8s;
-  --dur-slow: 1s;
-  --reveal-distance: 3rem;
+  --dur-fast: 0.3s;
+  --dur-base: 0.6s;
+  --dur-slow: 0.9s;
+  --reveal-distance: 2.5rem;
 
-  --chip-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E");
-
+  --chip-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E");
 }
 
 @theme inline {
