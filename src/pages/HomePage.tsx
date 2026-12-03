@@ -152,8 +152,8 @@ export default function HomePage() {
                 {/* Secondary Inset Photo */}
                 <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform -rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="https://img.b2bpic.net/free-photo/close-up-ventilation-system_23-2149388992.jpg"
-                    alt="eggs benedict with slow cooked beef brisket on sourdough"
+                    src="https://img.b2bpic.net/free-photo/wine-glass_74190-131.jpg"
+                    alt="Wine glass"
                     className="w-full h-36 object-cover"
                   />
                   <div className="p-2 text-center bg-card">
