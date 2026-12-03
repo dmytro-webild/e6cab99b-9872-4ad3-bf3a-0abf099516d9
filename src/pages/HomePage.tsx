@@ -134,8 +134,8 @@ export default function HomePage() {
                 {/* Main Featured Photo */}
                 <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-amber-400 bg-card group">
                   <img
-                    src="photo://crispy hot french fries with gravy in takeaway box"
-                    alt="Crispy hot french fries with savory gravy in takeaway box"
+                    src="https://img.b2bpic.net/free-photo/burger-with-french-fries-table_140725-688.jpg"
+                    alt="burger with french fries on the table"
                     className="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -155,8 +155,8 @@ export default function HomePage() {
                 {/* Secondary Inset Photo */}
                 <div className="hidden sm:block absolute -bottom-6 -left-6 w-52 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-card transform -rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="photo://bacon and egg breakfast roll on toasted brioche bun"
-                    alt="Bacon and egg breakfast roll"
+                    src="https://img.b2bpic.net/free-photo/tasty-healthy-oatmeal-porridge-with-fruit-berry-flax-seeds-healthy-breakfast-fitness-food-proper-nutrition_2829-4867.jpg"
+                    alt="bacon and egg breakfast roll on toasted brioche bun"
                     className="w-full h-36 object-cover"
                   />
                   <div className="p-2.5 text-center bg-amber-400">
@@ -167,8 +167,8 @@ export default function HomePage() {
                 {/* Secondary Burger Photo */}
                 <div className="hidden sm:block absolute -top-6 -right-6 w-44 rounded-2xl overflow-hidden shadow-2xl border-4 border-white bg-card transform rotate-3 hover:rotate-0 transition-transform">
                   <img
-                    src="photo://juicy works beef burger with bacon egg cheese beetroot"
-                    alt="Adams Works Burger"
+                    src="https://img.b2bpic.net/free-photo/delicious-hamburger-fries_23-2148575445.jpg"
+                    alt="Delicious hamburger and fries"
                     className="w-full h-32 object-cover"
                   />
                   <div className="p-2 text-center bg-red-600">
