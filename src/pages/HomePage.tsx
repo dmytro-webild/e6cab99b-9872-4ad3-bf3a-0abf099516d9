@@ -1,343 +1,818 @@
-import HeroBoardFrame from "@/components/sections/hero/HeroBoardFrame";
-import FeaturesBentoWidgets from "@/components/sections/features/FeaturesBentoWidgets";
-import AboutStatementIconRow from "@/components/sections/about/AboutStatementIconRow";
-import TeamPortraitCarouselPanel from "@/components/sections/team/TeamPortraitCarouselPanel";
-import FeaturesStepWashCards from "@/components/sections/features/FeaturesStepWashCards";
-import TestimonialSpotlightCarousel from "@/components/sections/testimonial/TestimonialSpotlightCarousel";
-import ContactDarkFormCard from "@/components/sections/contact/ContactDarkFormCard";
-import ScrollToneBackdrop from "@/components/kit/ScrollToneBackdrop";
-import LoaderChipFill from "@/components/loaders/LoaderChipFill";
+import { useState } from "react";
+import { 
+  CAFE_CONFIG, 
+  MENU_CATEGORIES, 
+  DIETARY_FILTERS, 
+  MENU_ITEMS, 
+  REVIEWS, 
+  getLiveStatus
+} from "@/config/cafeData";
+import { 
+  Star, 
+  Phone, 
+  MapPin, 
+  Clock, 
+  ShoppingBag, 
+  Sparkles, 
+  Utensils, 
+  Truck, 
+  Coffee, 
+  Check, 
+  ExternalLink,
+  ChevronRight,
+  Filter,
+  Search
+} from "lucide-react";
 
 export default function HomePage() {
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedDietary, setSelectedDietary] = useState<string>('ALL');
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const status = getLiveStatus();
+
+  // Filter menu items
+  const filteredMenuItems = MENU_ITEMS.filter((item) => {
+    const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
+    const matchesDietary = selectedDietary === 'ALL' || item.dietary.includes(selectedDietary as 'VG' | 'V' | 'GF');
+    const matchesSearch = searchQuery === '' || 
+      item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+      item.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesDietary && matchesSearch;
+  });
+
+  const signatureDishes = MENU_ITEMS.filter(item => item.popular);
+
   return (
-    <>
-      <ScrollToneBackdrop
+    <div className="w-full bg-background text-foreground overflow-x-hidden">
+      {/* HERO SECTION */}
+      <section 
+        id="home" 
+        data-section="hero" 
+        data-webild-section="Hero"
+        className="relative pt-8 pb-16 md:pt-14 md:pb-24 bg-gradient-to-b from-muted/60 via-background to-background"
+      >
+        <div className="w-container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
+            
+            {/* Left Content Column */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              {/* Trust Badges & Live Status */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${status.badgeColor}`}>
+                  <span className={`w-2 h-2 rounded-full ${status.isOpen ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+                  {status.statusText}
+                </span>
 
-      />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-card border border-border text-foreground shadow-xs">
+                  <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                  <span className="font-bold">4.5★</span>
+                  <span className="text-muted-foreground">(246 Google Reviews)</span>
+                </span>
 
-      <LoaderChipFill
-        label="Complete Air Systems"
-      />
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Geraldton, WA
+                </span>
+              </div>
 
-      <div id="home" data-webild-section="HeroBoardFrame" data-webild-section-id="HeroBoardFrame-1" data-section="home">
-        <HeroBoardFrame
-          className="bg-transparent"
-          tag="Wangara & Perth Metro"
-          title="Perth's Cool Under Pressure."
-          description="Expert air conditioning installation, servicing, and repairs across Perth. Clean, fast, and fully tidy local technicians."
-          primaryButton={{
-            text: "Get Free Quote",
-            href: "#contact-dark-form-card"
-          }}
-          imageSrc="https://img.b2bpic.net/free-photo/close-up-ventilation-system_23-2149388992.jpg"
-          imageAlt="outdoor air conditioning units"
-          introDelay={1.2}
-          kpis={[
-            {
-              label: "Google Rating",
-              value: "4.8★",
-              delta: "170+",
-              trend: [
-                4,
-                5,
-                5,
-                5,
-                5,
-                5
-              ]
-            },
-            {
-              label: "Service Area",
-              value: "Perth",
-              delta: "Wangara",
-              trend: [
-                10,
-                14,
-                18,
-                22,
-                25,
-                28
-              ]
-            },
-            {
-              label: "Local Support",
-              value: "5 Days",
-              delta: "Mon-Fri",
-              trend: [
-                7,
-                7,
-                7,
-                7,
-                7
-              ]
-            }
-          ]}
-        />
-      </div>
+              {/* Main Headline */}
+              <div className="space-y-3">
+                <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-foreground leading-[1.08]">
+                  Fuel Your <span className="text-primary italic font-serif">Flow.</span>
+                </h1>
+                <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl font-normal leading-relaxed">
+                  {CAFE_CONFIG.subheadline}
+                </p>
+              </div>
 
-      <div id="services" data-webild-section="FeaturesBentoWidgets" data-webild-section-id="FeaturesBentoWidgets-1" data-section="services" data-tone="deep" data-gallery>
-        <FeaturesBentoWidgets
-          className="bg-transparent"
-          tag="Services"
-          title="Cooling and electrical done right"
-          description="From single-room split systems to whole-home ducted installs and custom electrical wiring across Perth."
-          backgroundImageSrc="https://img.b2bpic.net/free-photo/close-up-worker-operating-industrial-machine-factory_637285-4184.jpg"
-          items={[
-            {
-              tag: "Cooling",
-              title: "Split system installation",
-              description: "Single and multi-split AC units fitted cleanly for any room setup.",
-              tags: [
-                "Single Split",
-                "Multi Split",
-                "Wall Mounted",
-                "Clean Install"
-              ]
-            },
-            {
-              title: "Ducted air conditioning",
-              description: "Whole-home climate control with custom zone design and quiet operation.",
-              imageSrc: "https://img.b2bpic.net/free-photo/zoom-shot-manifold-meters_482257-91084.jpg",
-              imageAlt: "manifold gauges on air conditioner"
-            },
-            {
-              title: "Evaporative cooling repair",
-              description: "Seasonal servicing, pad replacement, and emergency breakdown repairs.",
-              value: "100%",
-              valueLabel: "Perth suburb coverage"
-            },
-            {
-              tag: "Electrical",
-              title: "Complementary electrical work",
-              description: "Hard-wiring appliances, dedicated sauna circuits, and main switchboard upgrades.",
-              rows: [
-                {
-                  label: "Sauna hard-wiring",
-                  value: "Available"
-                },
-                {
-                  label: "Dedicated circuits",
-                  value: "Available"
-                },
-                {
-                  label: "Safety switches",
-                  value: "Fitted"
-                }
-              ]
-            },
-            {
-              title: "Servicing and maintenance",
-              description: "Routine filter cleans, gas checks, and system efficiency optimization.",
-              imageSrc: "https://img.b2bpic.net/free-photo/full-shot-mean-cleaning-air_23-2149482329.jpg",
-              imageAlt: "Full shot mean cleaning the air"
-            },
-            {
-              title: "Fast breakdown repairs",
-              description: "Prompt diagnostic and quick fault restoration when your cooling fails.",
-              value: "4.8★",
-              valueLabel: "Google rated service"
-            }
-          ]}
-        />
-      </div>
+              {/* Call to Actions */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <a
+                  href="#menu"
+                  className="px-7 py-3.5 rounded-full bg-primary text-primary-foreground font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl hover:opacity-95 transition-all transform active:scale-95"
+                >
+                  <Utensils className="w-4 h-4" />
+                  <span>View Full Menu</span>
+                </a>
 
-      <div id="about" data-webild-section="AboutStatementIconRow" data-webild-section-id="AboutStatementIconRow-1" data-section="about" data-tone="card">
-        <AboutStatementIconRow
-          className="bg-transparent"
-          title="We specialize in clean, efficient air conditioning installs across Perth, taking on low roof pitches and tight spaces that others avoid."
-          items={[
-            {
-              icon: "zap",
-              title: "Fast turnaround",
-              description: "Quick site visits, clear upfront quotes, and prompt completion for all AC installs."
-            },
-            {
-              icon: "sparkles",
-              title: "Drop sheets & cleanup",
-              description: "We treat your home with respect and leave every work area completely spotless."
-            },
-            {
-              icon: "shield-check",
-              title: "Tricky roofs welcome",
-              description: "Experienced with low pitches, multi-storey homes, and tight ceiling spaces in Perth."
-            },
-            {
-              icon: "wrench",
-              title: "Direct trade expert",
-              description: "Speak directly with skilled tradespeople who know cooling and electrical systems inside out."
-            }
-          ]}
-        />
-      </div>
+                <a
+                  href="#order"
+                  className="px-7 py-3.5 rounded-full bg-secondary text-secondary-foreground font-bold text-sm sm:text-base flex items-center justify-center gap-2 border border-secondary/20 shadow-sm hover:bg-secondary/90 transition-all transform active:scale-95"
+                >
+                  <ShoppingBag className="w-4 h-4 text-primary" />
+                  <span>Order Takeaway</span>
+                </a>
+              </div>
 
-      <div id="team-portrait-carousel-panel" data-webild-section="TeamPortraitCarouselPanel" data-webild-section-id="TeamPortraitCarouselPanel-1" data-section="team-portrait-carousel-panel">
-        <TeamPortraitCarouselPanel
-          tag="Our Team"
-          title="Licensed Air Conditioning Experts in Wangara"
-          description="Dedicated technicians delivering fast, clean, and efficient cooling solutions across Perth metro."
-          backgroundImageSrc="https://img.b2bpic.net/free-photo/modern-architectural-building-with-pool-reflection_23-2151993726.jpg"
-          ariaLabel="Complete Air Systems Team"
-          items={[
-            {
-              name: "James Carter",
-              role: "Founder & Master Technician",
-              imageSrc: "https://img.b2bpic.net/free-photo/shirt-smiling-skill-gesture-occupation_1134-1049.jpg",
-              imageAlt: "shirt smiling skill gesture occupation"
-            },
-            {
-              name: "Megan Webb",
-              role: "Lead Installation Technician",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-blue-t-shirt-standing-with-crossed-arms-looking-cheerful_176474-17855.jpg",
-              imageAlt: "Young woman in blue t-shirt standing with crossed arms and looking cheerful"
-            },
-            {
-              name: "Owen Hughes",
-              role: "Senior HVAC Specialist",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-working-mdf-boards-warehouse_23-2149384837.jpg",
-              imageAlt: "Man working in a mdf boards warehouse"
-            },
-            {
-              name: "Priya Shaw",
-              role: "Operations Manager",
-              imageSrc: "https://img.b2bpic.net/free-photo/smiley-mature-woman-using-her-tablet_23-2148404400.jpg",
-              imageAlt: "Smiley mature woman using her tablet"
-            },
-            {
-              name: "Andre Price",
-              role: "AC & Electrical Installer",
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-mechanic-with-pen-folder_23-2147897930.jpg",
-              imageAlt: "Handsome mechanic with pen and folder"
-            },
-            {
-              name: "Jessica Graham",
-              role: "Technical Coordinator",
-              imageSrc: "https://img.b2bpic.net/free-photo/middle-aged-delivery-woman-blue-uniform-cap-holding-clipboard-pencil-writing-looking-with-pensive-expression-thinking-standing-pink-wall_141793-64584.jpg",
-              imageAlt: "Middle aged delivery woman in blue uniform and cap holding clipboard and pencil writing looking with pensive expression thinking standing over pink wall"
-            }
-          ]}
-        />
-      </div>
+              {/* Quick Highlight Feature Pills */}
+              <div className="pt-4 border-t border-border/70 grid grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <Utensils className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium text-foreground">Dine-In</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <ShoppingBag className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium text-foreground">Takeaway</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <Truck className="w-4 h-4" />
+                  </div>
+                  <span className="font-medium text-foreground">Delivery</span>
+                </div>
+              </div>
+            </div>
 
-      <div id="process" data-webild-section="FeaturesStepWashCards" data-webild-section-id="FeaturesStepWashCards-1" data-section="process" data-tone="deep">
-        <FeaturesStepWashCards
-          className="bg-transparent"
-          tag="Our Process"
-          title="How We Get You Cooling"
-          description="Three simple steps to fast, reliable air conditioning service in Perth."
-          items={[
-            {
-              title: "1. Request a Quote",
-              description: "Call or contact us for a free estimate on your AC system.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-red-sweater-with-red-cup-reads-book_169016-12970.jpg",
-              imageAlt: "Young woman in a red sweater with a red cup reads a book."
-            },
-            {
-              title: "2. Professional Installation",
-              description: "Our licensed technicians arrive on time for a clean, precise install.",
-              imageSrc: "https://img.b2bpic.net/free-photo/young-foreman-orange-work-clothes-yellow-hardhat-using-electric-drill-work-new-apartments_574295-1987.jpg",
-              imageAlt: "Young foreman in orange work clothes and yellow hardhat using electric drill at work in new apartments"
-            },
-            {
-              title: "3. Enjoy Total Comfort",
-              description: "Relax in complete indoor climate control with total peace of mind.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-modern-industrial-lights_23-2148238647.jpg",
-              imageAlt: "Close-up modern industrial lights"
-            }
-          ]}
-          cta={{
-            text: "Request Free Quote",
-            href: "#contact-dark-form-card"
-          }}
-        />
-      </div>
+            {/* Right Hero Image Mosaic */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative mx-auto max-w-md lg:max-w-none">
+                {/* Main Featured Photo */}
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card bg-card group">
+                  <img
+                    src="photo://fresh acai bowl with berries granola and chia seeds"
+                    alt="Signature Organic Açai Bowl at Flowvitality Geraldton"
+                    className="w-full h-[320px] sm:h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                  
+                  {/* Floating Photo Overlay Badge */}
+                  <div className="absolute bottom-4 left-4 right-4 bg-card/90 backdrop-blur-md p-3.5 rounded-2xl border border-border shadow-lg flex items-center justify-between">
+                    <div>
+                      <span className="text-[11px] font-bold tracking-wider uppercase text-primary">Local Favorite</span>
+                      <h3 className="font-serif text-lg font-bold text-foreground">Signature Açai Bowl</h3>
+                    </div>
+                    <span className="font-bold text-primary text-base">$18.50</span>
+                  </div>
+                </div>
 
-      <div id="customers" data-webild-section="TestimonialSpotlightCarousel" data-webild-section-id="TestimonialSpotlightCarousel-1" data-section="customers">
-        <TestimonialSpotlightCarousel
-          tag="Client Reviews"
-          title="What Our Customers Say"
-          items={[
-            {
-              company: "Split System Install",
-              quote: "We had three split system air conditioners installed. They were fast, efficient and clean. Our low roof pitch made it tricky, but the team handled every challenge easily!",
-              name: "Dean H.",
-              role: "Homeowner, Wangara",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-ventilation-system_23-2149388964.jpg",
-              imageAlt: "close up of ventilation ducting",
-              stats: [
-                {
-                  label: "Units Installed",
-                  value: "3 Split Systems"
-                },
-                {
-                  label: "Service Rating",
-                  value: "5 Stars"
-                }
-              ]
-            },
-            {
-              company: "Sauna Electrical Work",
-              quote: "Fantastic service! Two weeks before Christmas we needed our sauna hard-wired. Paul visited the next day and the team completed the work three days later. Highly recommend!",
-              name: "Bruno Marchetti",
-              role: "Homeowner, Darch",
-              imageSrc: "https://img.b2bpic.net/free-photo/checking-conditioner_1098-17787.jpg",
-              imageAlt: "technician inspecting indoor air conditioner unit",
-              stats: [
-                {
-                  label: "Response Time",
-                  value: "Next Day"
-                },
-                {
-                  label: "Turnaround",
-                  value: "3 Days Total"
-                }
-              ]
-            },
-            {
-              company: "Evaporative Cooling",
-              quote: "Excellent communication from start to finish. The technicians arrived right on time, kept our floors completely clean, and serviced our evaporative system perfectly.",
-              name: "Megan Webb",
-              role: "Homeowner, Joondalup",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-woman-chats-smartphone-app-sits-home-sofa-uses-mobile-phone_1258-200149.jpg",
-              imageAlt: "Portrait of smiling woman chats on smartphone app sits at home on sofa and uses mobile phone",
-              stats: [
-                {
-                  label: "Punctuality",
-                  value: "On Time"
-                },
-                {
-                  label: "Cleanliness",
-                  value: "100% Tidy"
-                }
-              ]
-            }
-          ]}
-        />
-      </div>
+                {/* Secondary Inset Photo */}
+                <div className="hidden sm:block absolute -bottom-6 -left-6 w-48 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform -rotate-3 hover:rotate-0 transition-transform">
+                  <img
+                    src="photo://eggs benedict with slow cooked beef brisket on sourdough"
+                    alt="Brisket Benny Eggs Benedict"
+                    className="w-full h-36 object-cover"
+                  />
+                  <div className="p-2 text-center bg-card">
+                    <span className="text-xs font-bold text-foreground">Brisket Benny's</span>
+                  </div>
+                </div>
 
-      <div id="contact-dark-form-card" data-webild-section="ContactDarkFormCard" data-webild-section-id="ContactDarkFormCard-1" data-section="contact-dark-form-card">
-        <ContactDarkFormCard
-          title="Request Your Free Perth Cooling Quote"
-          formTitle="Fast Quote & Service Request"
-          fields={{
-            name: "Full Name",
-            email: "Email Address",
-            company: "Suburb",
-            message: "Service Required"
-          }}
-          placeholders={{
-            name: "e.g. Dean Harvey",
-            email: "info@completeairsystems.com.au",
-            company: "e.g. Wangara",
-            message: "Describe your AC unit, installation or repair needs..."
-          }}
-          submitText="Send Quote Request"
-          sendingText="Sending quote request..."
-          successText="Thank you! Our team will contact you shortly."
-          errorText="Submission failed. Please call (08) 9204 4511."
-          imageSrc="https://img.b2bpic.net/free-photo/smiling-young-brunette-woman-sits-sofa-living-room-holds-notebook-reads-her-notes-studies_1258-201922.jpg"
-          imageAlt="modern house facade"
-        />
-      </div>
-    </>
+                {/* Secondary Coffee Photo */}
+                <div className="hidden sm:block absolute -top-6 -right-6 w-40 rounded-2xl overflow-hidden shadow-xl border-4 border-card bg-card transform rotate-3 hover:rotate-0 transition-transform">
+                  <img
+                    src="photo://flat white latte art coffee cup on wooden table"
+                    alt="Specialty Coffee Flat White"
+                    className="w-full h-32 object-cover"
+                  />
+                  <div className="p-2 text-center bg-card">
+                    <span className="text-xs font-bold text-foreground">Locally Roasted</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* QUICK INFO STRIP SECTION */}
+      <section 
+        id="info" 
+        data-section="quick-info" 
+        data-webild-section="QuickInfo"
+        className="py-8 bg-secondary text-secondary-foreground border-y border-secondary/20"
+      >
+        <div className="w-container mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Box 1 */}
+            <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-secondary-foreground/5 border border-secondary-foreground/10">
+              <div className="p-2.5 rounded-xl bg-primary text-primary-foreground shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-serif text-base font-bold text-secondary-foreground">Geraldton WA</h4>
+                <p className="text-xs text-secondary-foreground/80">46 Gregory St, WA 6530</p>
+                <a href={CAFE_CONFIG.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-semibold text-primary underline mt-1 inline-block">
+                  Get Directions →
+                </a>
+              </div>
+            </div>
+
+            {/* Box 2 */}
+            <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-secondary-foreground/5 border border-secondary-foreground/10">
+              <div className="p-2.5 rounded-xl bg-primary text-primary-foreground shrink-0">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-serif text-base font-bold text-secondary-foreground">Hours</h4>
+                <p className="text-xs text-secondary-foreground/80">{CAFE_CONFIG.hours.weekday}</p>
+                <p className="text-xs text-secondary-foreground/80">{CAFE_CONFIG.hours.weekend}</p>
+              </div>
+            </div>
+
+            {/* Box 3 */}
+            <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-secondary-foreground/5 border border-secondary-foreground/10">
+              <div className="p-2.5 rounded-xl bg-primary text-primary-foreground shrink-0">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-serif text-base font-bold text-secondary-foreground">Call & Order</h4>
+                <a href={CAFE_CONFIG.phoneTel} className="text-xs font-bold text-secondary-foreground hover:text-primary transition-colors block">
+                  {CAFE_CONFIG.phone}
+                </a>
+                <span className="text-[11px] text-secondary-foreground/80">Fast phone takeaway pickup</span>
+              </div>
+            </div>
+
+            {/* Box 4 */}
+            <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-secondary-foreground/5 border border-secondary-foreground/10">
+              <div className="p-2.5 rounded-xl bg-primary text-primary-foreground shrink-0">
+                <Coffee className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="font-serif text-base font-bold text-secondary-foreground">Price & Vibe</h4>
+                <p className="text-xs text-secondary-foreground/80">{CAFE_CONFIG.priceRange}</p>
+                <span className="text-[11px] font-medium text-emerald-300">Vegan, V & GF options</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SIGNATURE DISHES SECTION */}
+      <section 
+        id="signature" 
+        data-section="signature-dishes" 
+        data-webild-section="SignatureDishes"
+        className="py-16 md:py-24 bg-background"
+      >
+        <div className="w-container mx-auto space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
+              Most Loved
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+              Signature Creations
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Handcrafted dishes made fresh daily using wholesome WA ingredients, slow-cooked brisket, and organic açai.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {signatureDishes.map((dish) => (
+              <div 
+                key={dish.id} 
+                className="group rounded-2xl border border-border bg-card overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
+              >
+                {/* Image Container */}
+                <div className="relative h-52 overflow-hidden bg-muted">
+                  <img 
+                    src={dish.image} 
+                    alt={dish.name} 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 right-3 flex gap-1">
+                    {dish.dietary.map((tag) => (
+                      <span key={tag} className="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-white text-[10px] font-bold">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="absolute bottom-3 left-3">
+                    <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-bold shadow-md">
+                      {dish.price}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <h3 className="font-serif text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                      {dish.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                      {dish.description}
+                    </p>
+                  </div>
+
+                  <a 
+                    href="#order" 
+                    className="w-full py-2.5 rounded-xl border border-border bg-muted hover:bg-primary hover:text-primary-foreground hover:border-primary text-xs font-bold text-foreground flex items-center justify-center gap-1.5 transition-all"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5" />
+                    <span>Order Dish</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FULL FILTERABLE MENU SECTION */}
+      <section 
+        id="menu" 
+        data-section="full-menu" 
+        data-webild-section="FullMenu"
+        className="py-16 md:py-24 bg-muted/40 border-t border-border"
+      >
+        <div className="w-container mx-auto space-y-10">
+          {/* Menu Section Header */}
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="px-3.5 py-1 rounded-full bg-secondary text-secondary-foreground text-xs font-bold uppercase tracking-widest">
+              Taste The Quality
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+              Our Fresh Daily Menu
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Filter by dietary preferences or search your favorite dishes. All meals prepared fresh to order.
+            </p>
+          </div>
+
+          {/* Search & Dietary Filter Controls */}
+          <div className="space-y-6">
+            {/* Category Tabs */}
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none justify-start md:justify-center">
+              {MENU_CATEGORIES.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                    selectedCategory === cat.id
+                      ? "bg-primary text-primary-foreground shadow-md"
+                      : "bg-card text-foreground border border-border hover:bg-muted"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Filter Bar: Dietary + Search */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-card border border-border shadow-xs">
+              {/* Dietary Chips */}
+              <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+                <span className="text-xs font-bold text-muted-foreground flex items-center gap-1 mr-1">
+                  <Filter className="w-3.5 h-3.5" />
+                  Dietary:
+                </span>
+                {DIETARY_FILTERS.map((df) => (
+                  <button
+                    key={df.id}
+                    onClick={() => setSelectedDietary(df.id)}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
+                      selectedDietary === df.id
+                        ? "bg-secondary text-secondary-foreground"
+                        : "bg-muted text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {df.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Search Bar */}
+              <div className="relative w-full sm:w-64">
+                <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  placeholder="Search dish or ingredient..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-9 pr-4 py-1.5 rounded-xl border border-border bg-background text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+                {searchQuery && (
+                  <button 
+                    onClick={() => setSearchQuery('')} 
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-muted-foreground hover:text-foreground"
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Menu Items List / Grid */}
+          {filteredMenuItems.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {filteredMenuItems.map((item) => (
+                <div 
+                  key={item.id} 
+                  className="p-5 rounded-2xl border border-border bg-card hover:border-primary/50 transition-all flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between shadow-xs group"
+                >
+                  <div className="flex items-start sm:items-center gap-4 flex-1">
+                    <img 
+                      src={item.image} 
+                      alt={item.name} 
+                      className="w-20 h-20 rounded-xl object-cover shrink-0 bg-muted border border-border group-hover:scale-105 transition-transform"
+                    />
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h3 className="font-serif text-lg font-bold text-foreground">
+                          {item.name}
+                        </h3>
+                        <div className="flex gap-1">
+                          {item.dietary.map(tag => (
+                            <span key={tag} className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-bold">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex sm:flex-col items-center sm:items-end justify-between w-full sm:w-auto shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-border">
+                    <span className="font-bold text-primary text-base sm:text-lg">
+                      {item.price}
+                    </span>
+                    <a 
+                      href="#order"
+                      className="px-3 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground text-xs font-semibold transition-colors inline-flex items-center gap-1"
+                    >
+                      <span>Order</span>
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-12 text-center rounded-2xl border border-dashed border-border bg-card space-y-3">
+              <p className="text-base font-semibold text-foreground">No dishes match your selected filters.</p>
+              <button 
+                onClick={() => { setSelectedCategory('all'); setSelectedDietary('ALL'); setSearchQuery(''); }} 
+                className="px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-bold"
+              >
+                Reset All Filters
+              </button>
+            </div>
+          )}
+
+          {/* Dietary Legend Note */}
+          <div className="p-4 rounded-xl bg-card border border-border text-xs text-muted-foreground flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4 flex-wrap">
+              <span className="font-bold text-foreground">Dietary Key:</span>
+              <span className="flex items-center gap-1"><strong className="text-primary">VG</strong> = Vegan</span>
+              <span className="flex items-center gap-1"><strong className="text-primary">V</strong> = Vegetarian</span>
+              <span className="flex items-center gap-1"><strong className="text-primary">GF</strong> = Gluten-Free</span>
+            </div>
+            <span>Need allergy adjustments? Ask our friendly staff!</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section 
+        id="about" 
+        data-section="about" 
+        data-webild-section="About"
+        className="py-16 md:py-24 bg-background"
+      >
+        <div className="w-container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left Image Showcase */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-card">
+                <img 
+                  src="photo://coastal cafe interior with warm lighting and plants" 
+                  alt="Flowvitality Geraldton coastal cafe interior" 
+                  className="w-full h-[380px] sm:h-[460px] object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                  <span className="text-xs font-bold uppercase tracking-widest text-primary-foreground">Geraldton's Coastal Home</span>
+                  <p className="font-serif text-2xl font-bold">46 Gregory St, Geraldton WA</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Story Content */}
+            <div className="lg:col-span-6 space-y-6">
+              <div className="space-y-3">
+                <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
+                  Our Philosophy
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                  Nourishing Geraldton, One Bowl at a Time.
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
+                <p>
+                  Flowvitality was created with a simple belief: healthy eating should be vibrant, hearty, and full of flavor. Nestled on Gregory Street in Geraldton, we bring together fresh local WA ingredients, artisanal specialty coffee, and good coastal energy.
+                </p>
+                <p>
+                  Whether you're craving our famous slow-cooked Brisket Benny, an organic açai bowl packed with fresh fruit, or a creamy flat white before work, we’ve got something to fuel your day.
+                </p>
+              </div>
+
+              {/* Highlights Checklist */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
+                  <div className="p-1 rounded-full bg-emerald-500/20 text-emerald-600">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>100% Organic Açai</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
+                  <div className="p-1 rounded-full bg-emerald-500/20 text-emerald-600">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>Locally Roasted Espresso</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
+                  <div className="p-1 rounded-full bg-emerald-500/20 text-emerald-600">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>Slow-Cooked Pulled Brisket</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
+                  <div className="p-1 rounded-full bg-emerald-500/20 text-emerald-600">
+                    <Check className="w-3.5 h-3.5" />
+                  </div>
+                  <span>Vegan & GF Options</span>
+                </div>
+              </div>
+
+              <div className="pt-4">
+                <a 
+                  href="#visit" 
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary text-secondary-foreground font-bold text-sm shadow-md hover:opacity-95 transition-all"
+                >
+                  <span>Visit Us Today</span>
+                  <ChevronRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ORDER SECTION */}
+      <section 
+        id="order" 
+        data-section="order" 
+        data-webild-section="Order"
+        className="py-16 md:py-24 bg-secondary text-secondary-foreground relative overflow-hidden"
+      >
+        <div className="w-container mx-auto space-y-12 relative z-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="px-3.5 py-1 rounded-full bg-primary/20 text-primary-foreground text-xs font-bold uppercase tracking-widest">
+              Fast & Fresh
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-secondary-foreground">
+              Order Takeaway or Delivery
+            </h2>
+            <p className="text-sm sm:text-base text-secondary-foreground/80">
+              Skip the line! Order directly via phone for fast pickup, or get your food delivered straight to your door.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {/* Phone Order Card */}
+            <div className="p-6 rounded-2xl bg-secondary-foreground/10 border border-secondary-foreground/15 space-y-4 text-center flex flex-col justify-between hover:scale-[1.02] transition-transform">
+              <div className="space-y-3">
+                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground mx-auto flex items-center justify-center">
+                  <Phone className="w-6 h-6" />
+                </div>
+                <h3 className="font-serif text-xl font-bold text-secondary-foreground">Phone Order & Pickup</h3>
+                <p className="text-xs text-secondary-foreground/80">
+                  Call our café team directly. Your meal will be hot and ready for quick pickup.
+                </p>
+              </div>
+
+              <a 
+                href={CAFE_CONFIG.phoneTel} 
+                className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md hover:opacity-95 transition-all inline-flex items-center justify-center gap-2"
+              >
+                <Phone className="w-4 h-4" />
+                <span>Call {CAFE_CONFIG.phone}</span>
+              </a>
+            </div>
+
+            {/* Uber Eats Card */}
+            <div className="p-6 rounded-2xl bg-secondary-foreground/10 border border-secondary-foreground/15 space-y-4 text-center flex flex-col justify-between hover:scale-[1.02] transition-transform">
+              <div className="space-y-3">
+                <div className="w-12 h-12 rounded-full bg-emerald-600 text-white mx-auto flex items-center justify-center font-bold text-lg">
+                  UE
+                </div>
+                <h3 className="font-serif text-xl font-bold text-secondary-foreground">Uber Eats Delivery</h3>
+                <p className="text-xs text-secondary-foreground/80">
+                  Enjoy Flowvitality at home or office with quick Uber Eats delivery across Geraldton.
+                </p>
+              </div>
+
+              <a 
+                href={CAFE_CONFIG.orderLinks.uberEats} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-full py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md hover:bg-emerald-700 transition-all inline-flex items-center justify-center gap-2"
+              >
+                <span>Order on Uber Eats</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+
+            {/* DoorDash Card */}
+            <div className="p-6 rounded-2xl bg-secondary-foreground/10 border border-secondary-foreground/15 space-y-4 text-center flex flex-col justify-between hover:scale-[1.02] transition-transform">
+              <div className="space-y-3">
+                <div className="w-12 h-12 rounded-full bg-red-600 text-white mx-auto flex items-center justify-center font-bold text-lg">
+                  DD
+                </div>
+                <h3 className="font-serif text-xl font-bold text-secondary-foreground">DoorDash Delivery</h3>
+                <p className="text-xs text-secondary-foreground/80">
+                  DoorDash delivery available during café opening hours (6:30am–1:30pm).
+                </p>
+              </div>
+
+              <a 
+                href={CAFE_CONFIG.orderLinks.doorDash} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="w-full py-3 rounded-xl bg-red-600 text-white font-bold text-sm shadow-md hover:bg-red-700 transition-all inline-flex items-center justify-center gap-2"
+              >
+                <span>Order on DoorDash</span>
+                <ExternalLink className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* REVIEWS SECTION */}
+      <section 
+        id="reviews" 
+        data-section="reviews" 
+        data-webild-section="Reviews"
+        className="py-16 md:py-24 bg-background"
+      >
+        <div className="w-container mx-auto space-y-10">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 text-amber-700 text-xs font-bold">
+              <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+              <span>4.5 Stars • 246 Google Reviews</span>
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground">
+              Loved by Geraldton Locals
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Here is what our lovely community has to say about our food, coffee, and service.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {REVIEWS.map((rev) => (
+              <div 
+                key={rev.id} 
+                className="p-6 rounded-2xl border border-border bg-card shadow-xs flex flex-col justify-between gap-4 hover:shadow-md transition-shadow"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex text-amber-500">
+                      {[...Array(rev.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 fill-amber-500" />
+                      ))}
+                    </div>
+                    <span className="text-[11px] text-muted-foreground">{rev.date}</span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-foreground leading-relaxed font-normal">
+                    "{rev.comment}"
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3 pt-3 border-t border-border">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">
+                    {rev.avatarText}
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-foreground">{rev.author}</h4>
+                    <span className="text-[10px] text-muted-foreground">Google Review</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center pt-2">
+            <a 
+              href={CAFE_CONFIG.googleMapsUrl} 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:underline"
+            >
+              <span>See all 246 reviews on Google Maps</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* VISIT & HOURS SECTION */}
+      <section 
+        id="visit" 
+        data-section="visit" 
+        data-webild-section="Visit"
+        className="py-16 md:py-24 bg-muted/30 border-t border-border"
+      >
+        <div className="w-container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+            
+            {/* Hours & Contact Card */}
+            <div className="lg:col-span-6 p-8 rounded-3xl border border-border bg-card shadow-lg flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <span className="px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest">
+                  Drop By & Say Hi
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
+                  Location & Opening Hours
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Located in the heart of Geraldton at 46 Gregory Street. Easy street parking nearby.
+                </p>
+
+                {/* Hours Table */}
+                <div className="space-y-2 pt-2">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Weekly Schedule</h4>
+                  <div className="divide-y divide-border text-xs sm:text-sm">
+                    {CAFE_CONFIG.hours.schedule.map((sch) => (
+                      <div key={sch.day} className="py-2 flex items-center justify-between">
+                        <span className="font-semibold text-foreground">{sch.day}</span>
+                        <span className="font-medium text-muted-foreground">{sch.display}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Status & Call Action */}
+              <div className="pt-4 border-t border-border space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${status.badgeColor}`}>
+                    <span className={`w-2 h-2 rounded-full ${status.isOpen ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
+                    {status.statusText}
+                  </span>
+                  <span className="text-xs font-bold text-foreground">{CAFE_CONFIG.priceRange}</span>
+                </div>
+
+                <a 
+                  href={CAFE_CONFIG.phoneTel} 
+                  className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:opacity-95 transition-all flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Call Us: {CAFE_CONFIG.phone}</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Location Map Preview Box */}
+            <div className="lg:col-span-6 rounded-3xl overflow-hidden border border-border bg-card shadow-lg relative flex flex-col justify-between p-8 bg-gradient-to-br from-secondary via-secondary/95 to-secondary text-secondary-foreground">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center">
+                  <MapPin className="w-6 h-6" />
+                </div>
+                <h3 className="font-serif text-2xl font-bold text-secondary-foreground">
+                  Flowvitality Geraldton
+                </h3>
+                <p className="text-sm text-secondary-foreground/80 leading-relaxed">
+                  {CAFE_CONFIG.address}
+                </p>
+                <div className="p-4 rounded-2xl bg-secondary-foreground/10 border border-secondary-foreground/15 text-xs space-y-2">
+                  <p className="font-semibold text-secondary-foreground">Dine-in • Takeaway • Fast Delivery</p>
+                  <p className="text-secondary-foreground/80">Plentiful outdoor seating, air-conditioned indoor dining, and plant-filled vibes.</p>
+                </div>
+              </div>
+
+              <div className="pt-6">
+                <a 
+                  href={CAFE_CONFIG.googleMapsUrl} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="w-full py-3.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:opacity-95 transition-all inline-flex items-center justify-center gap-2"
+                >
+                  <MapPin className="w-4 h-4" />
+                  <span>Open in Google Maps</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
